@@ -192,6 +192,8 @@ svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
 .soc{left:80px;top:618px;display:flex;gap:14px}.soc svg{filter:drop-shadow(0 6px 4px #0008)}
 .next{right:56px;top:560px;width:100px;height:104px}.next img{width:100%;height:92px;object-fit:contain;filter:drop-shadow(0 10px 6px #0007)}
 #color{display:block;font-size:12px;margin-top:4px;opacity:.75}
+.tag{top:592px}.note{left:200px;width:900px;top:652px;text-align:center;font-size:10px;line-height:13px;opacity:.75}
+.toast{left:50%;top:84px;transform:translate(-50%,-10px);background:#fff;color:#222;padding:11px 20px;border-radius:30px;font-size:13px;font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;z-index:5;box-shadow:0 10px 30px #0004;transition:opacity .4s,transform .4s}.toast.on{opacity:1;transform:translate(-50%,0)}
 .m #c{width:390px;height:760px}
 .m .logo{left:20px;top:22px;font-size:16px}.m .top{right:16px;top:16px}
 .m nav{top:58px;gap:0;padding:4px}.m nav button{font-size:10px;padding:7px 9px}
@@ -202,6 +204,7 @@ svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
 .m .size{right:16px;top:556px}.m .size button{width:40px;height:40px}.m .size div{gap:6px;margin-top:8px}
 .m .tag{left:0;width:390px;top:684px;font-size:13px;line-height:18px}.m .soc{left:14px;top:712px;gap:0}
 .m .next{right:8px;top:680px;width:66px;height:74px}.m .next img{height:66px}
+.m .tag{top:675px}.m .toast{top:590px}.m .note{left:80px;width:230px;top:715px;font-size:8px;line-height:10px}
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div id=&quot;s&quot;&gt;
 &lt;div class=&quot;bg&quot; id=&quot;bg&quot;&gt;&lt;/div&gt;
 &lt;div id=&quot;c&quot;&gt;
@@ -215,6 +218,8 @@ svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
 &lt;div class=&quot;price&quot;&gt;&lt;s&gt;200$&lt;/s&gt;&lt;b&gt;120$&lt;/b&gt;&lt;/div&gt;
 &lt;div class=&quot;size&quot;&gt;Choose your size:&lt;div&gt;&lt;button class=&quot;glass&quot;&gt;S&lt;/button&gt;&lt;button class=&quot;glass on&quot;&gt;M&lt;/button&gt;&lt;button class=&quot;glass&quot;&gt;L&lt;/button&gt;&lt;button class=&quot;glass&quot;&gt;XL&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;tag&quot;&gt;Confidence,&lt;br&gt;wrapped in comfort&lt;/div&gt;
+&lt;div class=&quot;note&quot;&gt;Demo Website Notice — No products or services are offered for sale. This website is for demonstration purposes only and showcases development skills and experience.&lt;/div&gt;
+&lt;div class=&quot;toast&quot; id=&quot;toast&quot; role=&quot;status&quot;&gt;Demo version: nothing is for sale&lt;/div&gt;
 &lt;div class=&quot;soc&quot;&gt;&lt;button class=&quot;ic&quot; aria-label=&quot;Instagram&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;18&quot; height=&quot;18&quot; rx=&quot;5&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;4&quot;/&gt;&lt;path d=&quot;M17 7h.01&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button class=&quot;ic&quot; aria-label=&quot;Email&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;5&quot; width=&quot;18&quot; height=&quot;14&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;m3 7 9 7 9-7&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;
 &lt;button class=&quot;next&quot; id=&quot;thumb&quot; aria-label=&quot;Next colour&quot;&gt;&lt;img alt=&quot;&quot;&gt;&lt;/button&gt;
 &lt;/div&gt;&lt;/div&gt;
@@ -250,7 +255,7 @@ addEventListener(&#x27;pointerup&#x27;,e=&gt;{if(!p)return;const v=(e.clientX-p[
 addEventListener(&#x27;pointercancel&#x27;,()=&gt;p=null);
 document.querySelectorAll(&#x27;.size button&#x27;).forEach(b=&gt;b.onclick=()=&gt;{document.querySelector(&#x27;.size .on&#x27;).classList.remove(&#x27;on&#x27;);b.classList.add(&#x27;on&#x27;)});
 $(&#x27;#like&#x27;).onclick=e=&gt;e.currentTarget.classList.toggle(&#x27;on&#x27;);
-$(&#x27;#buy&#x27;).onclick=e=&gt;{const b=e.currentTarget;b.textContent=&#x27;Added ✓&#x27;;setTimeout(()=&gt;b.textContent=&#x27;Get the look ›&#x27;,1400)};
+let t;$(&#x27;#buy&#x27;).onclick=()=&gt;{$(&#x27;#toast&#x27;).classList.add(&#x27;on&#x27;);clearTimeout(t);t=setTimeout(()=&gt;$(&#x27;#toast&#x27;).classList.remove(&#x27;on&#x27;),2000)};
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
 "></iframe></div><h3>Zip Hoodie</h3><span>Витрина худи в четырёх цветах. Свайпни вбок или нажми на стрелку</span></div>
 <div class="live fc"><div class="frame"><iframe title="Fight Club: води мышкой или пальцем" scrolling="no" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ru&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Fight Club&lt;/title&gt;&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Jura:wght@500&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;&lt;style&gt;*{margin:0;padding:0;box-sizing:border-box}body{background:#000;overflow-x:hidden}
